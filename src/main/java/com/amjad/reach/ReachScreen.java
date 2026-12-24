@@ -22,17 +22,17 @@ public final class ReachScreen extends Screen {
         fill(left, 0, left + 3, this.height, 0xFF9B4DFF);
         if (progress > 0.72F) {
             int x = this.width - target + 20;
-            drawString(textRenderer, "AMJAD REACH", x, 28, 0xFFC58CFF);
-            drawString(textRenderer, "Minecraft 1.14.4", x, 48, 0xFFB8AFC4);
-            drawString(textRenderer, "Singleplayer only", x, 70, 0xFF8BE0B0);
-            drawString(textRenderer, "Reach distance", x, 112, 0xFFFFFFFF);
-            drawCenteredString(textRenderer, String.format(java.util.Locale.ROOT, "%.0f blocks", ReachConfig.getReach()), this.width - target / 2, 139, 0xFFC58CFF);
+            drawString(MinecraftClient.getInstance().textRenderer, "AMJAD REACH", x, 28, 0xFFC58CFF);
+            drawString(MinecraftClient.getInstance().textRenderer, "Minecraft 1.14.4", x, 48, 0xFFB8AFC4);
+            drawString(MinecraftClient.getInstance().textRenderer, "Singleplayer only", x, 70, 0xFF8BE0B0);
+            drawString(MinecraftClient.getInstance().textRenderer, "Reach distance", x, 112, 0xFFFFFFFF);
+            drawCenteredString(MinecraftClient.getInstance().textRenderer, String.format(java.util.Locale.ROOT, "%.0f blocks", ReachConfig.getReach()), this.width - target / 2, 139, 0xFFC58CFF);
             button(x, 172, "-10", mouseX, mouseY);
             button(x + 70, 172, "+10", mouseX, mouseY);
             button(x, 210, "-1", mouseX, mouseY);
             button(x + 70, 210, "+1", mouseX, mouseY);
             button(x, 248, "RESET 5", mouseX, mouseY);
-            drawString(textRenderer, "Press ESC to close", x, this.height - 28, 0xFFB8AFC4);
+            drawString(MinecraftClient.getInstance().textRenderer, "Press ESC to close", x, this.height - 28, 0xFFB8AFC4);
         }
         super.render(mouseX, mouseY, delta);
     }
@@ -40,7 +40,7 @@ public final class ReachScreen extends Screen {
     private void button(int x, int y, String label, int mouseX, int mouseY) {
         int color = mouseX >= x && mouseX <= x + 58 && mouseY >= y && mouseY <= y + 24 ? 0xFF7040B5 : 0xFF30233F;
         fill(x, y, x + 58, y + 24, color);
-        drawCenteredString(textRenderer, label, x + 29, y + 8, 0xFFFFFFFF);
+        drawCenteredString(MinecraftClient.getInstance().textRenderer, label, x + 29, y + 8, 0xFFFFFFFF);
     }
 
     @Override
