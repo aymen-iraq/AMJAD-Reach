@@ -14,33 +14,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12.1'
 
-      - name: Extract project ZIP
-        run: |
-          ZIP_FILE="AMJAD-Reach-Fabric-1.16.5-Animated.zip"
-          test -f "$ZIP_FILE" || { echo "Project ZIP not found"; exit 1; }
-          mkdir -p extracted
-          unzip -q "$ZIP_FILE" -d extracted
-          PROJECT_DIR="$(find extracted -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          test -n "$PROJECT_DIR" || { echo "Project folder missing in ZIP"; exit 1; }
-          cp -R "$PROJECT_DIR"/. .
-
-      - name: Build Fabric mod
+      - name: Build Minecraft 1.14.4 Fabric mod
         run: gradle build --no-daemon --stacktrace
 
-      - name: Upload JAR
+      - name: Upload remapped mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: AMJAD-Reach-Fabric-1.16.5
-          path: build/libs/*.jar
+          name: AMJAD-Reach-Minecraft-1.14.4-Fabric-0.20.1
+          path: build/libs/*\.jar
           if-no-files-found: error
