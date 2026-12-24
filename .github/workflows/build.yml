@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: amjad-reach-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,13 +28,43 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12.1'
+          cache-read-only: false
 
-      - name: Build Minecraft 1.14.4 Fabric mod
-        run: gradle build --no-daemon --stacktrace
+      - name: Build Minecraft 1.14.4 Fabric mod (retry transient repository failures)
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3 4 5; do
+            echo "Build attempt ${attempt}/5"
+            gradle build --no-daemon --stacktrace
+            result=$?
+            if [ "$result" -eq 0 ]; then
+              echo "Build completed successfully."
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              wait_seconds=$((attempt * 20))
+              echo "Build failed (exit $result). Retrying in ${wait_seconds}s; this handles temporary Maven Central HTTP 429 responses."
+              sleep "$wait_seconds"
+            fi
+          done
+          echo "Build failed after 5 attempts."
+          exit 1
+
+      - name: Verify remapped mod JAR exists
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if [ "${#jars[@]}" -eq 0 ]; then
+            echo "ERROR: No JAR was produced."
+            exit 1
+          fi
+          printf 'Produced artifact: %s\n' "${jars[@]}"
 
       - name: Upload remapped mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: AMJAD-Reach-Minecraft-1.14.4-Fabric-0.20.1
-          path: build/libs/*\.jar
+          path: build/libs/*.jar
           if-no-files-found: error
