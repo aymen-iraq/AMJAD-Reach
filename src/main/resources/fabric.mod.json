@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "amjad_reach",
+  "version": "${version}",
+  "name": "AMJAD Reach",
+  "description": "Singleplayer reach controls for Minecraft 1.14.4.",
+  "authors": ["AMJAD"],
+  "contact": {"sources": "https://github.com/aymen-iraq/AMJAD-Reach"},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"client": ["com.amjad.reach.AmjadReachClient"]},
+  "mixins": ["amjad_reach.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.14.4",
+    "fabric": "*"
+  }
+}
